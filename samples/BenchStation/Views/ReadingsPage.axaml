@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:bench="https://github.com/Touseefelahi/BenchUI"
+             xmlns:local="using:BenchStation"
+             x:Class="BenchStation.Views.ReadingsPage"
+             x:DataType="local:Station">
+  <DockPanel Margin="24,18">
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+      <TextBox Name="Search" DockPanel.Dock="Right" Width="260" Classes="clearButton" PlaceholderText="Filter channels"
+               AutomationProperties.Name="Filter channels" />
+      <TextBlock Classes="h1" Text="Live readings" />
+    </DockPanel>
+    <bench:BenchDataGrid Name="Readings" Rows="{Binding Channels}" Columns="{Binding Columns}" Filter="{Binding #Search.Text}"
+                         SelectionMode="Multiple" AutomationProperties.Name="Live readings" />
+  </DockPanel>
+</UserControl>

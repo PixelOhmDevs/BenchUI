@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:bench="https://github.com/Touseefelahi/BenchUI"
+             xmlns:local="using:BenchStation"
+             x:Class="BenchStation.Views.TankPage"
+             x:DataType="local:Station">
+  <ScrollViewer>
+    <StackPanel Margin="24,18" Spacing="14">
+      <TextBlock Classes="h1" Text="Tank station" />
+      <bench:BenchLedMatrix Name="Message" Height="58" Columns="116" Scroll="True" Message="PUMP 1 RUNNING   SIMULATION" />
+      <Grid ColumnDefinitions="*,*,2*,*" ColumnSpacing="14">
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <bench:BenchTank Width="110" Height="190" Value="{Binding TankLevel}" />
+            <TextBlock Text="{Binding TankLevel, StringFormat='Level {0:0} %'}" HorizontalAlignment="Center" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="1">
+          <StackPanel Spacing="8">
+            <bench:BenchThermometer Height="190" Value="{Binding TankTemperature}" />
+            <TextBlock Text="{Binding TankTemperature, StringFormat='Water {0:0} °C'}" HorizontalAlignment="Center" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="2">
+          <StackPanel Spacing="8">
+            <bench:BenchPanelMeter Name="Dial" Width="330" Height="190" Value="{Binding Leakage}" />
+            <TextBlock Text="Leakage current (µA)" HorizontalAlignment="Center" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Grid.Column="3">
+          <bench:BenchMultimeter Name="Meter" Unit="A" VerticalAlignment="Center" />
+        </Border>
+      </Grid>
+      <TextBlock Classes="h3" Text="Alarms" />
+      <bench:BenchAlarmManager Name="Alarms" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

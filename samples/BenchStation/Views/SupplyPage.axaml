@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:bench="https://github.com/Touseefelahi/BenchUI"
+             xmlns:local="using:BenchStation"
+             x:Class="BenchStation.Views.SupplyPage"
+             x:DataType="local:Station">
+  <ScrollViewer>
+    <StackPanel Margin="24,18" Spacing="14">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="h1" Text="Power supply" />
+        <ToggleSwitch Grid.Column="1" AutomationProperties.Name="Output" IsChecked="{Binding IsOutputOn}" OnContent="Output on" OffContent="Output off" />
+      </Grid>
+
+      <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+        <Border Classes="card">
+          <bench:BenchRadialGauge Height="230" Maximum="30" Unit="V" Label="Voltage" Value="{Binding Voltage}">
+            <bench:GaugeZone From="0" To="20" Status="Ok" />
+            <bench:GaugeZone From="20" To="25" Status="Warn" />
+            <bench:GaugeZone From="25" To="30" Status="Fault" />
+          </bench:BenchRadialGauge>
+        </Border>
+        <Border Classes="card" Grid.Column="1">
+          <bench:BenchRadialGauge Height="230" GaugeStyle="Arc" Maximum="3" Unit="A" Label="Current" Value="{Binding Current}">
+            <bench:GaugeZone From="2.2" To="3" Status="Fault" />
+          </bench:BenchRadialGauge>
+        </Border>
+        <Border Classes="card" Grid.Column="2">
+          <StackPanel Spacing="12" VerticalAlignment="Center">
+            <bench:BenchSevenSegment Text="{Binding Display}" DigitCount="6" DigitHeight="46" Status="Ok" HorizontalAlignment="Center" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+              <StackPanel Spacing="4" HorizontalAlignment="Center">
+                <bench:BenchKnob AutomationProperties.Name="Set voltage" Width="84" Maximum="30" SmallChange="0.1" Unit="V" Value="{Binding SetVoltage}" />
+                <TextBlock Classes="caption" Text="Set voltage" HorizontalAlignment="Center" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Center">
+                <bench:BenchKnob AutomationProperties.Name="Current limit" Width="84" Maximum="3" SmallChange="0.01" Unit="A" Value="{Binding CurrentLimit}" />
+                <TextBlock Classes="caption" Text="Current limit" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+        <Border Classes="card" Grid.ColumnSpan="2">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="28">
+            <StackPanel Spacing="12" Width="190">
+              <bench:BenchValueReadout Label="Power" Unit="W" Value="{Binding Power}" ShowTrend="False" />
+              <UniformGrid Columns="2" RowSpacing="8">
+                <bench:BenchLed Status="Ok" IsOn="{Binding IsOutputOn}" Label="Output" />
+                <bench:BenchLed Status="Warn" IsOn="{Binding IsLimiting}" Label="Limit" />
+                <bench:BenchLed Status="Fault" IsOn="{Binding IsHot}" IsBlinking="True" Label="Hot" />
+                <bench:BenchLed Status="Info" IsBlinking="True" Label="Link" />
+              </UniformGrid>
+            </StackPanel>
+            <ItemsControl Grid.Column="1" ItemsSource="{Binding Meters}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Rows="1" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:Meter">
+                  <StackPanel Spacing="6">
+                    <bench:BenchLinearGauge Orientation="Vertical" Height="150" Segments="16" ShowScale="False" ShowPeak="True"
+                                            BarThickness="20" HorizontalAlignment="Center" Value="{Binding Level}">
+                      <bench:GaugeZone From="0" To="70" Status="Ok" />
+                      <bench:GaugeZone From="70" To="88" Status="Warn" />
+                      <bench:GaugeZone From="88" To="100" Status="Fault" />
+                    </bench:BenchLinearGauge>
+                    <TextBlock Classes="caption" Text="{Binding Name}" HorizontalAlignment="Center" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Grid>
+        </Border>
+        <Border Classes="card" Grid.Column="2">
+          <StackPanel Spacing="20" VerticalAlignment="Center">
+            <bench:BenchLinearGauge Label="Heatsink" Unit="°C" Minimum="20" Maximum="80" SignificantDigits="3" Value="{Binding Temperature}">
+              <bench:GaugeZone From="50" To="60" Status="Warn" />
+              <bench:GaugeZone From="60" To="80" Status="Fault" />
+            </bench:BenchLinearGauge>
+            <bench:BenchLinearGauge Label="Load" Unit="W" Maximum="40" Segments="24" ShowScale="False" SignificantDigits="3" Value="{Binding Power}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
