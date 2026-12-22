@@ -1,0 +1,54 @@
+Bench UI Beta License
+Copyright (c) 2026 Touseef Elahi. All rights reserved.
+
+This license covers the beta versions of Bench UI: the BenchUI packages marked
+beta, and the documentation and images published with them ("the Beta").
+By using the Beta you accept this license.
+
+1. What you may do, free of charge
+
+   a. Install and use the Beta for personal, educational and commercial work.
+   b. Include the unmodified Bench UI library files in applications you make,
+      and share or sell those applications. People who receive your application
+      may run the library files as part of it.
+   c. Use, change and share the files that the Bench UI project templates
+      create for you, as part of your own applications.
+
+2. What you may not do
+
+   a. Sell, rent, sublicense or share the packages on their own.
+   b. Offer the Beta, or anything built mainly from it, as a control library,
+      theme, toolkit or other component for developers.
+   c. Change, decompile or reverse engineer the library files, except where
+      the law gives you that right and it cannot be waived.
+   d. Remove or change copyright and license notices.
+
+3. Later versions
+
+   This license is only for the Beta. The final version and any later version
+   may have a different license and a price. Nothing here promises a final
+   version, support, fixes or compatibility. Applications you made with the
+   Beta may keep using that beta version under this license.
+
+4. Ownership and feedback
+
+   Touseef Elahi keeps all rights that this license does not give you. If you
+   send ideas or bug reports, they may be used in Bench UI without payment.
+
+5. Third party parts
+
+   Some parts have their own licenses, listed in THIRD-PARTY-NOTICES.md. Those
+   licenses apply to those parts.
+
+6. No warranty
+
+   THE BETA IS UNFINISHED SOFTWARE AND IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+   ANY KIND, EXPRESS OR IMPLIED. AS FAR AS THE LAW ALLOWS, THE AUTHOR IS NOT
+   LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE BETA OR ITS
+   USE. Do not rely on it where a failure could injure people or damage
+   property.
+
+7. Ending
+
+   Your rights under this license end if you break it and do not correct that
+   within 30 days of being told.
