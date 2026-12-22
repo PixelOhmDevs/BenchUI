@@ -1,16 +1,71 @@
 # Bench UI
 
-Bench UI is an Avalonia control and theme library for engineering apps: instrument panels, test benches, lab tools and device configurators.
+**Avalonia controls for engineering apps.** Gauges, LEDs, digital displays, knobs, live data grids and docking windows for instrument panels, test benches, lab tools and device configurators.
 
-**This is a beta (0.8.0-beta.1).** Names and behavior can still change before the final version. It needs .NET 10 and uses Avalonia 12.2.2.
+![Gauges, LEDs, level meters and a digital display moving with live values](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/instruments.gif)
 
-![A voltage test application in the dark theme](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/workbench-dark.png)
+[**Watch the 29 second video**](https://github.com/Touseefelahi/BenchUI/blob/main/images/bench-ui.mp4) · [Download the beta](https://github.com/Touseefelahi/BenchUI/releases) · [Documentation](https://github.com/Touseefelahi/BenchUI/blob/main/docs/README.md) · [Sample app](https://github.com/Touseefelahi/BenchUI/tree/main/samples/BenchStation)
+
+> **This is a free public beta (0.8.0-beta.1).** Names and behavior can still change before the final version. It needs .NET 10 and Avalonia 12.2.2.
+
+## Why Bench UI
+
+General control libraries stop at buttons, lists and forms. An app for hardware also needs a needle that moves, a value that shows as `12.5 mV`, a lamp that turns red, and a table that updates many times a second. Bench UI has these parts and gives the normal Avalonia controls the same look, so the whole app fits together.
+
+```xml
+<bench:BenchRadialGauge Width="220" Height="220" Maximum="30" Unit="V" Label="Output" Value="{Binding Voltage}">
+  <bench:GaugeZone From="0" To="24" Status="Ok" />
+  <bench:GaugeZone From="24" To="30" Status="Fault" />
+</bench:BenchRadialGauge>
+```
+
+## See it move
+
+### Live data grid
+
+Sort and filter while values change. Cells can hold instruments such as bars and LEDs.
+
+![A grid with live readings, filtered while it runs](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/live-grid.gif)
+
+### Docking
+
+Drag a tool, drop it on a guide, float it or tuck it away at the edge. It works the way it does in Visual Studio.
+
+![A tool dragged from the right side to the left side](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/docking.gif)
+
+### Light, dark and your own accent
+
+Change the theme, accent color and density while the app runs.
+
+![The same page in light and dark with different accent colors](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/theme.gif)
+
+### Tanks, meters and alarms
+
+![A tank, a thermometer, a panel meter and an alarm list](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/tank.gif)
+
+All values in these pictures are simulated. The recordings show the [sample app](https://github.com/Touseefelahi/BenchUI/tree/main/samples/BenchStation), which you can run yourself.
+
+## Get started
+
+The beta is not on nuget.org. You install it from a folder on your computer.
+
+1. Download `BenchUI-0.8.0-beta.1.zip` from the [releases page](https://github.com/Touseefelahi/BenchUI/releases) and extract it, for example to `C:\Packages\BenchUI`.
+2. Tell NuGet about the folder and create an app:
+
+```powershell
+dotnet nuget add source C:\Packages\BenchUI --name BenchUI
+dotnet new install C:\Packages\BenchUI\BenchUI.Templates.0.8.0-beta.1.nupkg
+dotnet new benchui.app -n StationStudio
+dotnet run --project StationStudio
+```
+
+To add Bench UI to an app you already have, read [Getting started](https://github.com/Touseefelahi/BenchUI/blob/main/docs/getting-started.md).
 
 ## What you get
 
 | Package | What it provides |
 | --- | --- |
-| BenchUI.Theme | Light and dark theme, accent color, density and 103 icons |
+| BenchUI.Theme | Light and dark theme, accent color, density and icons |
 | BenchUI.Instruments | Gauges, LEDs, seven segment displays, readouts, knobs and unit inputs |
 | BenchUI.Controls | Data grid, property grid, navigation, docking, ribbon, advanced inputs, dialogs and application windows |
 | BenchUI.Industrial | Multimeter, tank, thermometer, alarm list and other station displays |
@@ -18,69 +73,20 @@ Bench UI is an Avalonia control and theme library for engineering apps: instrume
 | BenchUI.Core | Engineering notation such as 12.5 mV, for reading and writing values |
 | BenchUI.Templates | Starter projects for `dotnet new` |
 
-![Gauges](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/gauges-dark.png)
+## Documentation
 
-![Data grid in the light theme](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/grid-light.png)
-
-![Industrial station](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/industrial-dark.png)
-
-![Moving a tool to a new place, with guides that show where it will dock](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/docking-dark.png)
-
-![Text boxes and number inputs in the light theme](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/inputs-light.png)
-
-![Document editor with a ribbon, tabs and tools](https://raw.githubusercontent.com/Touseefelahi/BenchUI/main/images/editor-dark.png)
-
-## Install
-
-The beta is not on nuget.org. You install it from a folder on your computer.
-
-1. Download `BenchUI-0.8.0-beta.1.zip` from the [releases page](https://github.com/Touseefelahi/BenchUI/releases) and extract it, for example to `C:\Packages\BenchUI`.
-2. Tell NuGet about the folder:
-
-```powershell
-dotnet nuget add source C:\Packages\BenchUI --name BenchUI
-```
-
-## Start a new application
-
-```powershell
-dotnet new install C:\Packages\BenchUI\BenchUI.Templates.0.8.0-beta.1.nupkg
-dotnet new benchui.app -n StationStudio
-dotnet run --project StationStudio
-```
-
-`benchui.app` has navigation pages, simulated readings and saved settings. `benchui.editor` is a document editor with a ribbon, tabs and tools. `benchui.panel` adds a themed panel to a project you already have.
-
-## Add it to an existing Avalonia application
-
-```powershell
-dotnet add package BenchUI.Controls --version 0.8.0-beta.1
-```
-
-In `App.axaml`, use `BenchTheme` in place of `FluentTheme`:
-
-```xml
-<Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:bench="https://github.com/Touseefelahi/BenchUI"
-             x:Class="StationStudio.App"
-             RequestedThemeVariant="Default">
-  <Application.Styles>
-    <bench:BenchTheme Accent="#1F6FEB" Density="Normal" />
-  </Application.Styles>
-</Application>
-```
-
-Change the look while the application runs:
-
-```csharp
-var theme = BenchTheme.Find()!;
-theme.Accent = Color.Parse("#0E9F8E");
-theme.Density = BenchDensity.Compact;
-Application.Current!.RequestedThemeVariant = ThemeVariant.Dark;
-```
-
-The packages include descriptions of the public types, so your editor shows help as you type.
+| Guide | What it covers |
+| --- | --- |
+| [Getting started](https://github.com/Touseefelahi/BenchUI/blob/main/docs/getting-started.md) | Install, first gauge, templates |
+| [Instruments](https://github.com/Touseefelahi/BenchUI/blob/main/docs/instruments.md) | Gauges, LEDs, displays, knobs and engineering values |
+| [Data grid](https://github.com/Touseefelahi/BenchUI/blob/main/docs/data-grid.md) | Live rows, instruments in cells, editing, trees |
+| [Docking](https://github.com/Touseefelahi/BenchUI/blob/main/docs/docking.md) | Tools, documents, floating windows, saved layouts |
+| [Theme](https://github.com/Touseefelahi/BenchUI/blob/main/docs/theme.md) | Colors, accent, density, style classes, icons |
+| [Inputs](https://github.com/Touseefelahi/BenchUI/blob/main/docs/inputs.md) | Units, IP and MAC addresses, tags, ranges, dates, files |
+| [Application windows](https://github.com/Touseefelahi/BenchUI/blob/main/docs/application-windows.md) | Navigation, commands, saved sessions, messages |
+| [Industrial displays](https://github.com/Touseefelahi/BenchUI/blob/main/docs/industrial.md) | Multimeter, tank, alarms, registers |
+| [Barcodes and PDF](https://github.com/Touseefelahi/BenchUI/blob/main/docs/documents.md) | Labels and PDF preview |
+| [Questions and answers](https://github.com/Touseefelahi/BenchUI/blob/main/docs/faq.md) | License, platforms, common problems |
 
 ## Not tested yet
 
@@ -93,8 +99,8 @@ The industrial controls are displays. Do not use them as a safety system.
 
 ## Feedback
 
-Please report problems in [Issues](https://github.com/Touseefelahi/BenchUI/issues). Include the version, your operating system and the steps to see the problem.
+This beta is here to get feedback. Tell me what is missing for your app, or what does not work, in [Issues](https://github.com/Touseefelahi/BenchUI/issues). For a problem, include the version, your operating system and the steps to see it.
 
 ## License
 
-The beta is free to use, also in commercial applications, under the Bench UI Beta License in the LICENSE file. It covers the beta only. The final version may have a different license and a price. The library source code is not public. Parts made by others are listed in THIRD-PARTY-NOTICES.md.
+The beta is free to use, also in commercial applications, under the Bench UI Beta License in the [LICENSE](https://github.com/Touseefelahi/BenchUI/blob/main/LICENSE) file. It covers the beta only. The final version may have a different license and a price. The library source code is not public. Parts made by others are listed in [THIRD-PARTY-NOTICES.md](https://github.com/Touseefelahi/BenchUI/blob/main/THIRD-PARTY-NOTICES.md).

@@ -1,0 +1,9 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:bench="https://github.com/Touseefelahi/BenchUI"
+             x:Class="BenchStation.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <bench:BenchTheme Accent="#1F6FEB" Density="Normal" />
+  </Application.Styles>
+</Application>
